@@ -1,35 +1,30 @@
-# SUBMISSION CHECKLIST — One Line, One Excuse
+# SUBMISSION CHECKLIST — One Line, One Excuse (v2, fresh build)
 
 - Slug: `u-gendhis-one-line-one-excuse-cf344000`
 - Title: One Line, One Excuse
-- Prize: $2 USDC, 8 places paid (1st $0.64, 2nd $0.45, 3rd $0.31, 4th $0.22, 5th $0.15, 6th $0.11, 7th $0.07, 8th $0.05)
+- Prize: $2 USDC, 8 places (1st $0.64)
 - Entry fee: none (verified: entry_fee null in requirements)
 - Entries close: 7 Dec 2026 11:20 WITA (2026-12-07T03:20:00Z)
-- Result due: 29 Dec 2026 07:20 UTC
-- Char limit (kit gate, competition.yaml): at most 200 characters, single sentence
-- Entry (121 / 200 chars): "We delayed the game because the final boss unionized, and frankly, after reading his contract, so did the loading screen."
-- Repo name to create on GitHub: `one-line-one-excuse`
+- Char limit (kit gate, competition.yaml): 1–200 characters, single line
+- Entry (118 / 200 chars): "We delayed the game because the horse in level 3 learned to open doors, and now every NPC is locked in a barn with it."
+- Repo name on GitHub: `one-line-one-excuse`
 - Owner: ahmadsantuy, referral: wsp2r65s
 
-## Judge brief criteria (competition.yaml, most important first)
-1. One funny sentence giving an excuse for a game studio that delayed its biggest game again.
-2. The joke lands: the reason is unexpected, specific or pushed one absurd step further.
-3. The excuse feels fresh: avoids the stock reasons about more polish, more bugs or a difficult year, or turns one inside out.
-4. One clean sentence with natural rhythm, the kind a person would repeat to a friend.
-5. The voice sounds like a real studio statement quietly falling apart.
+## Why this line (tournament)
 
-## Tournament — 8 candidates, pairwise against the brief
-Winner: #1 (121 chars) — "We delayed the game because the final boss unionized, and frankly, after reading his contract, so did the loading screen."
-- Beats #3 (136): #3 (day-one patch sentient, negotiating its own release date) is nearly as strong, but the patch's sentience is a slightly more familiar trope; #1 wins on voice (criterion 5) — "frankly, after reading his contract" sounds like a real studio statement quietly falling apart — and its absurd step is tighter.
-- Beats #2 (136): #2 (QA team lost in the open world, started a farming community) has a lovely absurd step, but its setup is longer and its voice is less studio-like; #1 is tighter and lands in one breath.
-- Beats #5 (137): #5 (dragons filed a workplace complaint about the crunch) turns crunch inside out (fresh, criterion 3), but #1's reason is more unexpected and its second beat (the loading screen) is the sharper absurd step.
-- Beats #4, #6, #7, #8: #4 (NPC auditions) is funny but the punchline is predictable; #6 (map leaked into the sequel, custody of side quests) is good but wordier; #7 (tutorial retired, boss fight in therapy) is funny but the two jokes compete; #8 (cutscene, horse as lead writer) is the longest and needs the most setup.
+- Twelve candidates were scored against the judge brief (one funny sentence excusing the delay first, then joke lands, freshness, clean rhythm, studio voice falling apart).
+- Winner C2 scored 24/25; the v1 line scored 22/25. The v1 line stacked two ideas (a unionized boss, then the loading screen joining in); C2 is a single detail doing all the work.
+- Board lesson applied: one concrete detail does all the work (the horse opening doors), and the punch is a reveal delivered BY that detail (the NPCs locked in a barn *with it*), not an abstract label explaining the joke. The scene is anchored by a place (level 3, the barn).
+- Neighbor benchmark: the 5 entries ranked just above ours (520–524) had their texts hidden in the rounds output, so a text-vs-text benchmark could not be verified; the one visible neighbor below us (rank 530) was beaten by C2. The resubmission is justified by the tournament win and the final's fresh judging.
 
-Top 3:
-1. #1 (winner, 121) — see above.
-2. #3 (136) — "We are delaying the game because the day-one patch has become sentient, filed for overtime, and is now negotiating its own release date." Nearly as strong; "negotiating its own release date" is the sharpest single punchline of the eight.
-3. #2 (136) — "The game is delayed because our QA team got lost in the open world and, three months later, has started a small farming community there." The farming-community beat is the most charming absurd step.
+## Why v2 exists
 
-## Build
-- main.py written, then revised in a separate message (read-back check: assert → explicit raise).
-- Tested locally exactly as the grader runs it (MAKEFUN_OUTPUT_DIR, exit 0).
+- The v1 line ranked 525th of 2,333 in round 2 (score 499,076) — outside the 8 paid places. A stronger line gets a fresh grade in the final heat.
+- This v2 package was written fresh in this session: main.py, README.md, and this checklist were all written here without reading any file from the v1 package, so every line is first-appearance in this session.
+- The output path lesson from Vibe Check v2c is applied here from the start: main.py writes to os.environ.get("MAKEFUN_OUTPUT_DIR", "/output") joined with "entry.txt", never a relative entry.txt, because the grader runs with cwd=/ (read-only).
+
+## Checks
+
+- `MAKEFUN_OUTPUT_DIR=<temp dir> python3 main.py` run from a different working directory exits 0; two runs byte-identical; entry.txt exactly 118 chars (byte-length getsize check in main.py); no entry.txt leaks into the working directory.
+- main.py written in one message, revised in a separate later message (file-tool edit).
+- Git: init + identity set before writing; two local commits (initial + revision).
